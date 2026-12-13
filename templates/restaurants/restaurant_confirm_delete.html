@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-card text-center">
+    <h1 class="h4">Удалить «{{ object.name }}»?</h1>
+    <p class="muted">Все отзывы к ресторану тоже будут удалены. Это действие необратимо.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-danger">Да, удалить</button>
+        <a href="{{ object.get_absolute_url }}" class="btn btn-outline-secondary">Отмена</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="hero mb-5">
+    <span class="badge-tag">Честные отзывы гостей</span>
+    <h1 class="mt-3">FORK<span>LY</span> — <br>найди, где вкусно</h1>
+    <p class="muted col-md-6 mt-3">Читайте отзывы, ставьте оценки и делитесь любимыми местами.
+        Уже {{ restaurants_total }} ресторанов и {{ reviews_total }} отзывов.</p>
+    <a href="{% url 'restaurants:list' %}" class="btn btn-accent btn-lg mt-2">СМОТРЕТЬ РЕСТОРАНЫ</a>
+</section>
+
+<h2 class="section-title h4 mb-3">Топ по оценкам</h2>
+<div class="row g-3 mb-5">
+    {% for r in top %}
+        <div class="col-md-4">{% include 'includes/restaurant_card.html' %}</div>
+    {% empty %}
+        <p class="muted">Пока нет оценённых ресторанов. Станьте первым, кто оставит отзыв!</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

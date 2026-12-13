@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-card text-center">
+    <h1 class="h4">Удалить ваш отзыв о «{{ restaurant.name }}»?</h1>
+    <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-danger">Да, удалить</button>
+        <a href="{{ restaurant.get_absolute_url }}" class="btn btn-outline-secondary">Отмена</a>
+    </form>
+</div>
+{% endblock %}

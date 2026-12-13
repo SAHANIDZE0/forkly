@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}{{ restaurant.name }} — FORKLY{% endblock %}
+{% block content %}
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        {% if restaurant.image %}
+            <img src="{{ restaurant.image.url }}" class="img-fluid rounded" alt="{{ restaurant.name }}">
+        {% else %}
+            <div class="r-card"><div class="noimg" style="height:300px">🍽️</div></div>
+        {% endif %}
+    </div>
+    <div class="col-lg-7">
+        <h1 class="section-title">{{ restaurant.name }}</h1>
+        <p class="muted mb-1">{{ restaurant.cuisine }} · <span class="price">{{ restaurant.get_price_level_display }}</span></p>
+        <p class="muted">📍 {{ restaurant.address }}</p>
+        <p class="rating fs-4">
+            {% if restaurant.avg_rating %}★ {{ restaurant.avg_rating|floatformat:1 }}
+                <span class="muted fs-6">({{ restaurant.review_count }} отзывов)</span>
+            {% else %}<span class="muted fs-6">Пока нет оценок</span>{% endif %}
+        </p>
+        <p>{{ restaurant.description|linebreaks }}</p>
+        <p class="muted small">Добавил: {{ restaurant.author.username }}, {{ restaurant.created_at|date:"d.m.Y" }}</p>
+
+        {% if user == restaurant.author %}
+            <a href="{% url 'restaurants:update' restaurant.pk %}" class="btn btn-outline-light btn-sm">Редактировать</a>
+            <a href="{% url 'restaurants:delete' restaurant.pk %}" class="btn btn-outline-danger btn-sm">Удалить</a>
+        {% endif %}
+    </div>
+</div>
+
+<hr class="my-5">
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="section-title h4 mb-0">Отзывы</h2>
+    {% if user.is_authenticated %}
+        {% if not user_review %}
+            <a href="{% url 'restaurants:review_create' restaurant.pk %}" class="btn btn-accent btn-sm">Написать отзыв</a>
+        {% endif %}
+    {% else %}
+        <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn-outline-light btn-sm">Войдите, чтобы оставить отзыв</a>
+    {% endif %}
+</div>
+
+{% for review in reviews %}
+    <div class="review">
+        <div class="d-flex justify-content-between">
+            <b>{{ review.author.username }}</b>
+            <span class="stars">{{ review.stars }}</span>
+        </div>
+        <div class="muted small mb-2">{{ review.created_at|date:"d.m.Y H:i" }}</div>
+        <div>{{ review.text|linebreaksbr }}</div>
+        {% if user == review.author %}
+            <div class="mt-2">
+                <a href="{% url 'restaurants:review_update' review.pk %}" class="btn btn-sm btn-outline-light">Изменить</a>
+                <a href="{% url 'restaurants:review_delete' review.pk %}" class="btn btn-sm btn-outline-danger">Удалить</a>
+            </div>
+        {% endif %}
+    </div>
+{% empty %}
+    <p class="muted">Отзывов пока нет.</p>
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Рестораны — FORKLY{% endblock %}
+{% block content %}
+
+<h1 class="section-title h3 mb-3">Каталог ресторанов</h1>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-5">
+        <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Поиск по названию, адресу, описанию...">
+    </div>
+    <div class="col-md-3">
+        <select name="cuisine" class="form-select">
+            <option value="">Все кухни</option>
+            {% for c in cuisines %}
+                <option value="{{ c.id }}" {% if selected_cuisine == c.id|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select name="sort" class="form-select">
+            <option value="new" {% if sort == 'new' %}selected{% endif %}>Сначала новые</option>
+            <option value="rating" {% if sort == 'rating' %}selected{% endif %}>По рейтингу</option>
+            <option value="name" {% if sort == 'name' %}selected{% endif %}>По названию</option>
+        </select>
+    </div>
+    <div class="col-md-2 d-flex gap-2">
+        <button class="btn btn-accent flex-fill">НАЙТИ</button>
+        <a href="{% url 'restaurants:list' %}" class="btn btn-outline-secondary">✕</a>
+    </div>
+</form>
+
+<div class="row g-3">
+    {% for r in restaurants %}
+        <div class="col-md-6 col-lg-4">{% include 'includes/restaurant_card.html' %}</div>
+    {% empty %}
+        <p class="muted">Ничего не найдено. Попробуйте изменить запрос.</p>
+    {% endfor %}
+</div>
+
+{% if is_paginated %}
+<nav class="mt-4">
+    <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+            <li class="page-item"><a class="page-link" href="?{{ query }}&page={{ page_obj.previous_page_number }}">«</a></li>
+        {% endif %}
+        {% for n in paginator.page_range %}
+            <li class="page-item {% if n == page_obj.number %}active{% endif %}">
+                <a class="page-link" href="?{{ query }}&page={{ n }}">{{ n }}</a>
+            </li>
+        {% endfor %}
+        {% if page_obj.has_next %}
+            <li class="page-item"><a class="page-link" href="?{{ query }}&page={{ page_obj.next_page_number }}">»</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+<div class="form-card" style="max-width:720px">
+    <h1 class="section-title h4 mb-4">{% if object %}Редактирование ресторана{% else %}Новый ресторан{% endif %}</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <button class="btn btn-accent mt-2">Сохранить</button>
+        <a href="{% url 'restaurants:list' %}" class="btn btn-outline-secondary mt-2">Отмена</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+{% include 'includes/auth_card.html' with title='Вход' button='Войти' %}
+<p class="text-center muted">
+    Нет аккаунта? <a href="{% url 'register' %}">Регистрация</a> ·
+    <a href="{% url 'password_reset' %}">Забыли пароль?</a>
+</p>
+{% endblock %}

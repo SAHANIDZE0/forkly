@@ -1,0 +1,19 @@
+<a href="{{ r.get_absolute_url }}" class="r-card">
+    {% if r.image %}
+        <img src="{{ r.image.url }}" alt="{{ r.name }}">
+    {% else %}
+        <div class="noimg">🍽️</div>
+    {% endif %}
+    <div class="body">
+        <div class="d-flex justify-content-between align-items-start">
+            <h5 class="mb-1">{{ r.name }}</h5>
+            <span class="price">{{ r.get_price_level_display }}</span>
+        </div>
+        <div class="muted small mb-2">{{ r.cuisine }} · {{ r.address }}</div>
+        <div class="rating">
+            {% if r.avg_rating %}★ {{ r.avg_rating|floatformat:1 }}
+                <span class="muted fw-normal">({{ r.review_count }})</span>
+            {% else %}<span class="muted fw-normal">Нет оценок</span>{% endif %}
+        </div>
+    </div>
+</a>

@@ -1,0 +1,10 @@
+{% load crispy_forms_tags %}
+<div class="form-card">
+    <h1 class="section-title h4 mb-4">{{ title }}</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <button class="btn btn-accent w-100 mt-2">{{ button }}</button>
+    </form>
+    {{ extra_links|safe }}
+</div>
